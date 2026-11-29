@@ -24,6 +24,6 @@ test.describe('First tests', () => {
     await page.getByRole('textbox', { name: 'Search products or' }).press('Enter');
     await page.getByTestId('tab-manufacturers').click();
     await page.getByTestId('result-tile').click();
-    await expect(page.getByRole('heading', { name: 'Find trade products and manufacturers' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Vortix' })).toBeVisible();
   });
 });
