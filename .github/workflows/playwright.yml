@@ -43,8 +43,31 @@ jobs:
     # 4. Install deps and run the tests against the running site
     - name: Install dependencies
       run: npm ci
+
+    # 5. Cache the Playwright browsers. The cache key includes the installed
+    # Playwright version, so upgrading Playwright downloads fresh browsers once
+    # and caches those instead
+    - name: Get Playwright version
+      id: playwright-version
+      run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+    - name: Cache Playwright browsers
+      id: playwright-cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-browsers-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+
+    # No cache found: download the browsers and their system dependencies
     - name: Install Playwright Browsers
+      if: steps.playwright-cache.outputs.cache-hit != 'true'
       run: npx playwright install --with-deps
+
+    # Cache found: the browsers are restored, but the system libraries they need
+    # aren't part of the cache, so install just those
+    - name: Install Playwright system dependencies
+      if: steps.playwright-cache.outputs.cache-hit == 'true'
+      run: npx playwright install-deps
     - name: Run Playwright tests
       run: npx playwright test
       env:
