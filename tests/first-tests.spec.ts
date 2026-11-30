@@ -40,4 +40,20 @@ test.describe('First tests', () => {
     await expect(page.getByTestId('manufacturer-tagline')).toBeVisible();
     await expect(page.getByTestId('manufacturer-tagline')).toHaveText('Commercial cleaning equipment, built for daily use');
   });
+
+  // test 04: Assert the manufacturer telephone number is correct
+  test('assert the manufacturer telephone number is correct', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Accept all' }).click();
+    await page.getByRole('button', { name: 'Close dialog' }).click();
+    await page.getByRole('textbox', { name: 'Search products or' }).click();
+    await page.getByRole('textbox', { name: 'Search products or' }).fill('vortix');
+    await page.getByRole('textbox', { name: 'Search products or' }).press('Enter');
+    await page.getByTestId('tab-manufacturers').click();
+    await page.getByTestId('result-tile').click();
+    await expect(page.getByTestId('manufacturer-phone')).toBeVisible();
+    await expect(page.getByTestId('manufacturer-phone')).toHaveText('08001234567');
+    await expect(page.getByTestId('manufacturer-phone')).toHaveAttribute('href', 'tel:08001234567'); 
+    await expect(page.getByTestId('manufacturer-phone')).toHaveAttribute('title', 'Call Vortix');
+  });
 });
