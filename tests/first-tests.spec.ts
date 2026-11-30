@@ -26,4 +26,18 @@ test.describe('First tests', () => {
     await page.getByTestId('result-tile').click();
     await expect(page.getByRole('heading', { name: 'Vortix' })).toBeVisible();
   });
+
+  // test 03: Assert the h1 header paragraph is correct
+  test('assert the h1 header paragraph is correct', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Accept all' }).click();
+    await page.getByRole('button', { name: 'Close dialog' }).click();
+    await page.getByRole('textbox', { name: 'Search products or' }).click();
+    await page.getByRole('textbox', { name: 'Search products or' }).fill('vortix');
+    await page.getByRole('textbox', { name: 'Search products or' }).press('Enter');
+    await page.getByTestId('tab-manufacturers').click();
+    await page.getByTestId('result-tile').click();
+    await expect(page.getByTestId('manufacturer-tagline')).toBeVisible();
+    await expect(page.getByTestId('manufacturer-tagline')).toHaveText('Commercial cleaning equipment, built for daily use');
+  });
 });
