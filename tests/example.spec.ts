@@ -16,3 +16,10 @@ test('get started link', async ({ page }) => {
   // Expects page to have a heading with the name of Installation.
   await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
 });
+
+test('has h1', async ({ page }) => {
+  await page.goto('/');
+
+  // Expects page to have a heading with the name of Playwright.
+  await expect(page.getByRole('heading', { name: 'Find trade products and manufacturers' })).toBeVisible();
+});
