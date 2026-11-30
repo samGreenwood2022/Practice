@@ -72,6 +72,22 @@ test.describe('First tests', () => {
     await expect(page.getByRole('link', { name: 'Website' })).toHaveAttribute('title', 'Visit https://www.vortix-commercial.example/overview');
     await expect(page.getByRole('link', { name: 'Website' })).toHaveText('Website');
     await expect(page.getByRole('link', { name: 'Website' })).toHaveAttribute('target', '_blank');
+  });
 
+  // test 06: Assert the mcontact manufacturer button is correct
+  test('assert the mcontact manufacturer button is correct', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Accept all' }).click();
+    await page.getByRole('button', { name: 'Close dialog' }).click();
+    await page.getByRole('textbox', { name: 'Search products or' }).click();
+    await page.getByRole('textbox', { name: 'Search products or' }).fill('vortix');
+    await page.getByRole('textbox', { name: 'Search products or' }).press('Enter');
+    await page.getByTestId('tab-manufacturers').click();
+    await page.getByTestId('result-tile').click();
+    await expect(page.getByRole('button', { name: 'Contact manufacturer' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Contact manufacturer' })).toHaveText('Contact manufacturer');
+    await page.getByRole('button', { name: 'Contact manufacturer' }).click();
+    await expect(page.getByRole('dialog', { name: 'Sign in required' })).toBeVisible();
+    
   });
 });
