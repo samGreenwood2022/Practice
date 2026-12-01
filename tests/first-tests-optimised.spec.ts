@@ -57,11 +57,11 @@ test.describe('First tests', () => {
     await expect(websiteLink).toHaveAttribute('target', '_blank');
   });
 
-  // test 06: Assert the mcontact manufacturer button is correct
-  test('assert the mcontact manufacturer button is correct', async ({ page }) => {
+  // test 06: Assert the contact manufacturer button is correct
+  test('assert the contact manufacturer button is correct', async ({ page }) => {
     // Navigation steps removed as they are handled by beforeEach
     const contactManufacturerButton = page.getByRole('button', { name: 'Contact manufacturer' });
-    
+
     await expect(contactManufacturerButton).toBeVisible();
     await expect(contactManufacturerButton).toHaveText('Contact manufacturer');
     await contactManufacturerButton.click();

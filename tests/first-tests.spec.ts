@@ -74,8 +74,8 @@ test.describe('First tests', () => {
     await expect(page.getByRole('link', { name: 'Website' })).toHaveAttribute('target', '_blank');
   });
 
-  // test 06: Assert the mcontact manufacturer button is correct
-  test('assert the mcontact manufacturer button is correct', async ({ page }) => {
+  // test 06: Assert the contact manufacturer button is correct
+  test('assert the contact manufacturer button is correct', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Accept all' }).click();
     await page.getByRole('button', { name: 'Close dialog' }).click();
