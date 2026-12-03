@@ -2,11 +2,14 @@
 import { test as base } from '@playwright/test';
 import { BasePage } from '../pages/base-page';
 import { TradesourceHomePage } from '../pages/tradesource-home-page';
+import { SearchResultsPage } from '../pages/search-results';
+
 
 // the types tell TypeScript what each fixture gives a test
 type TestOptions = {
   basePage: BasePage;
   tradesourceHomePage: TradesourceHomePage;
+  searchResultsPage: SearchResultsPage;
 };
 
 // specs import `test` and `expect` from this file instead of '@playwright/test'
@@ -22,6 +25,10 @@ export const test = base.extend<TestOptions>({
   tradesourceHomePage: async ({ page }, use) => {
     const tradesourceHomePage = new TradesourceHomePage(page);
     await use(tradesourceHomePage);
+  },
+  searchResultsPage: async ({ page }, use) => {
+    const searchResultsPage = new SearchResultsPage(page);
+    await use(searchResultsPage);
   },
 });
 

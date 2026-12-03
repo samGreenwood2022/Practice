@@ -14,8 +14,8 @@ export class BasePage {
   // ==========================================================================
   constructor(page: Page) {
     this.page = page;
-    this.acceptCookiesButton = page.getByRole('button', { name: 'Accept Cookies' });
-    this.closeModalButton = page.getByRole('button', { name: 'Close Modal' });
+    this.acceptCookiesButton = page.getByRole('button', { name: 'Accept all' });
+    this.closeModalButton = page.getByRole('button', { name: 'Close dialog' });
   }
 
   // ==========================================================================
