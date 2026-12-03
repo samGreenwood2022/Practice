@@ -30,7 +30,7 @@ export class BasePage {
   }
 
   // Click close modal button
-  async closeModal() {
+  async closeDialog() {
     await this.closeModalButton.click();
   }
 

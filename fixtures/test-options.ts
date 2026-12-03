@@ -1,13 +1,20 @@
+// fixtures/test-options.ts
 import { test as base } from '@playwright/test';
 import { BasePage } from '../pages/base-page';
 import { TradesourceHomePage } from '../pages/tradesource-home-page';
 
+// the types tell TypeScript what each fixture gives a test
 type TestOptions = {
   basePage: BasePage;
   tradesourceHomePage: TradesourceHomePage;
 };
 
+// specs import `test` and `expect` from this file instead of '@playwright/test'
 export const test = base.extend<TestOptions>({
+  // ==========================================================================
+  // PAGE OBJECTS
+  // each test that asks for one gets its own fresh instance, built from its page
+  // ==========================================================================
   basePage: async ({ page }, use) => {
     const basePage = new BasePage(page);
     await use(basePage);
@@ -18,3 +25,4 @@ export const test = base.extend<TestOptions>({
   },
 });
 
+export { expect } from '@playwright/test';

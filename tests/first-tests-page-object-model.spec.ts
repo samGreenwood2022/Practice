@@ -1,16 +1,12 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/test-options';
 
 test.describe('First tests', () => {
   // test 01: Navigate to manufacturer page
-  test.beforeEach('navigate to manufacturer page', async ({ page }) => {
-    const searchField = page.getByRole('textbox', { name: 'Search products or' });
-
-    await page.goto('/');
-    await page.getByRole('button', { name: 'Accept all' }).click();
-    await page.getByRole('button', { name: 'Close dialog' }).click();
-    await searchField.click();
-    await searchField.fill('vortix');
-    await searchField.press('Enter');
+  test.beforeEach('navigate to manufacturer page', async ({ page, basePage, tradesourceHomePage }) => {
+    await basePage.navigateToHomePage();
+    await basePage.acceptCookies();
+    await basePage.closeDialog();
+    await tradesourceHomePage.enterSearchText('vortix');
     await page.getByTestId('tab-manufacturers').click();
     await page.getByTestId('result-tile').click();
     await expect(page).toHaveURL(/\/en\/gb\/manufacturer\/vortix\/vtxA1B2C3D4E5F6G7H8\/overview/);
