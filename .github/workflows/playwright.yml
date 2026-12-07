@@ -61,13 +61,13 @@ jobs:
     # No cache found: download the browsers and their system dependencies
     - name: Install Playwright Browsers
       if: steps.playwright-cache.outputs.cache-hit != 'true'
-      run: npx playwright install --with-deps
+      run: npx playwright install --with-deps chromium
 
     # Cache found: the browsers are restored, but the system libraries they need
     # aren't part of the cache, so install just those
     - name: Install Playwright system dependencies
       if: steps.playwright-cache.outputs.cache-hit == 'true'
-      run: npx playwright install-deps
+      run: npx playwright install-deps chromium
     - name: Run Playwright tests
       run: npx playwright test
       env:
