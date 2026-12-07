@@ -5,6 +5,7 @@ import { BasePage } from './base-page';
 // TradeSourceHomePage is the page object for the TradeSource home page
 export class TradesourceHomePage extends BasePage {
   readonly searchField: Locator;
+  
   constructor(page: Page) {
     super(page);
 

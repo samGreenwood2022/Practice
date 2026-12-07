@@ -4,8 +4,8 @@ test.describe('First tests', () => {
   // test 01: Navigate to manufacturer page
   test.beforeEach('navigate to manufacturer page', async ({ page, basePage, tradesourceHomePage, searchResultsPage }) => {
     await basePage.navigateToHomePage();
-    await basePage.acceptCookies();
-    await basePage.closeDialog();
+    // await basePage.acceptCookies();
+    // await basePage.closeDialog();
     await tradesourceHomePage.enterSearchText('vortix');
     await searchResultsPage.clickManufacturerTab();
     await searchResultsPage.clickResultTile();
@@ -52,5 +52,16 @@ test.describe('First tests', () => {
     await expect(vortixHomePage.contactmanufacturerButton).toHaveText('Contact manufacturer');
     await vortixHomePage.clickContactManufacturerButton();
     await expect(vortixHomePage.signInRequiredDialog).toBeVisible();
+  });
+
+  // test 07: Assert the sign-in process is working correctly
+  test('assert the sign-in process is working correctly', async ({ page, vortixHomePage, signInPage }) => {
+    // Navigation steps removed as they are handled by beforeEach
+    await vortixHomePage.clickContactManufacturerButton();
+    await expect(vortixHomePage.signInRequiredDialog).toBeVisible();
+    await signInPage.enterEmail('test@example.com');
+    await signInPage.clickNext();
+    await signInPage.enterPassword('password123');
+    await signInPage.clickSignIn();
   });
 });

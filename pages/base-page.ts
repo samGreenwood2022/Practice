@@ -7,6 +7,7 @@ export class BasePage {
   readonly page: Page;
   readonly acceptCookiesButton: Locator;
   readonly closeModalButton: Locator;
+  readonly signInButton: Locator;
 
   // ==========================================================================
   // LOCATORS
@@ -16,6 +17,7 @@ export class BasePage {
     this.page = page;
     this.acceptCookiesButton = page.getByRole('button', { name: 'Accept all' });
     this.closeModalButton = page.getByRole('button', { name: 'Close dialog' });
+    this.signInButton = page.getByRole('button', { name: 'Sign In' });
   }
 
   // ==========================================================================
