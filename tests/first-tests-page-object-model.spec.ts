@@ -2,15 +2,18 @@ import { test, expect } from '../fixtures/test-options';
 
 test.describe('First tests', () => {
   // test 01: Navigate to manufacturer page
-  test.beforeEach('navigate to manufacturer page', async ({ page, basePage, tradesourceHomePage, searchResultsPage }) => {
-    await basePage.navigateToHomePage();
-    // await basePage.acceptCookies();
-    // await basePage.closeDialog();
-    await tradesourceHomePage.enterSearchText('vortix');
-    await searchResultsPage.clickManufacturerTab();
-    await searchResultsPage.clickResultTile();
-    await expect(page).toHaveURL(/\/en\/gb\/manufacturer\/vortix\/vtxA1B2C3D4E5F6G7H8\/overview/);
-  });
+  test.beforeEach(
+    'navigate to manufacturer page',
+    async ({ page, basePage, tradesourceHomePage, searchResultsPage }) => {
+      await basePage.navigateToHomePage();
+      // await basePage.acceptCookies();
+      // await basePage.closeDialog();
+      await tradesourceHomePage.enterSearchText('vortix');
+      await searchResultsPage.clickManufacturerTab();
+      await searchResultsPage.clickResultTile();
+      await expect(page).toHaveURL(/\/en\/gb\/manufacturer\/vortix\/vtxA1B2C3D4E5F6G7H8\/overview/);
+    },
+  );
 
   // test 02: Assert h1 header is correct
   test('assert h1 header is correct', async ({ page, vortixHomePage }) => {
@@ -40,7 +43,10 @@ test.describe('First tests', () => {
     // Navigation steps removed as they are handled by beforeEach
     await expect(vortixHomePage.websiteLink).toBeVisible();
     await expect(vortixHomePage.websiteLink).toHaveAttribute('href', 'https://www.vortix-commercial.example/overview');
-    await expect(vortixHomePage.websiteLink).toHaveAttribute('title', 'Visit https://www.vortix-commercial.example/overview');
+    await expect(vortixHomePage.websiteLink).toHaveAttribute(
+      'title',
+      'Visit https://www.vortix-commercial.example/overview',
+    );
     await expect(vortixHomePage.websiteLink).toHaveText('Website');
     await expect(vortixHomePage.websiteLink).toHaveAttribute('target', '_blank');
   });
@@ -55,13 +61,12 @@ test.describe('First tests', () => {
   });
 
   // test 07: Assert the sign-in process is working correctly
-  test('assert the sign-in process is working correctly', async ({ page, vortixHomePage, signInPage }) => {
+  test('assert the sign-in process is working correctly', async ({ page, basePage, signInPage }) => {
     // Navigation steps removed as they are handled by beforeEach
-    await vortixHomePage.clickContactManufacturerButton();
-    await expect(vortixHomePage.signInRequiredDialog).toBeVisible();
-    await signInPage.enterEmail('test@example.com');
-    await signInPage.clickNext();
-    await signInPage.enterPassword('password123');
-    await signInPage.clickSignIn();
+    const originalUrl = page.url();
+    await basePage.clickSignInButton();
+    await signInPage.signIn();
+    await expect(page).toHaveURL(originalUrl);
+    await expect(basePage.signedInIcon).toBeVisible();
   });
 });

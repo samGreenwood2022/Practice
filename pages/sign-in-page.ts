@@ -3,12 +3,11 @@ import { Locator, Page } from '@playwright/test';
 import { BasePage } from './base-page';
 
 // SignInPage class representing the sign-in page and its elements and actions
-export class SignInPage extends BasePage{
-
-readonly emailField: Locator;
-readonly passwordField: Locator;
-readonly nextButton: Locator;
-readonly signInButton: Locator;
+export class SignInPage extends BasePage {
+  readonly emailField: Locator;
+  readonly passwordField: Locator;
+  readonly nextButton: Locator;
+  readonly signInButton: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -47,5 +46,16 @@ readonly signInButton: Locator;
   async clickSignIn() {
     await this.signInButton.click();
   }
-}
 
+  // sign in with the credentials from .env, failing early if they are missing
+  async signIn() {
+    const { EMAIL, PASSWORD } = process.env;
+    if (!EMAIL || !PASSWORD) {
+      throw new Error('EMAIL and PASSWORD must be set in .env');
+    }
+    await this.emailField.fill(EMAIL);
+    await this.nextButton.click();
+    await this.passwordField.fill(PASSWORD);
+    await this.signInButton.click();
+  }
+}

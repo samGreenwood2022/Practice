@@ -8,6 +8,7 @@ export class BasePage {
   readonly acceptCookiesButton: Locator;
   readonly closeModalButton: Locator;
   readonly signInButton: Locator;
+  readonly signedInIcon: Locator;
 
   // ==========================================================================
   // LOCATORS
@@ -18,6 +19,7 @@ export class BasePage {
     this.acceptCookiesButton = page.getByRole('button', { name: 'Accept all' });
     this.closeModalButton = page.getByRole('button', { name: 'Close dialog' });
     this.signInButton = page.getByRole('button', { name: 'Sign In' });
+    this.signedInIcon = page.getByRole('button', { name: 'Open user menu' });
   }
 
   // ==========================================================================
@@ -39,5 +41,10 @@ export class BasePage {
   // navigate to Tradesource homepage
   async navigateToHomePage() {
     await this.page.goto('/');
+  }
+
+  // Click sign in button
+  async clickSignInButton() {
+    await this.signInButton.click();
   }
 }
