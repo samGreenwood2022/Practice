@@ -1,8 +1,6 @@
 import { test, expect } from '../fixtures/test-options';
 
 test.describe('First tests', () => {
-  // tests 02-05 run signed in, using the saved session from tests/auth.setup.ts (see playwright.config.ts)
-
   // test 01: Navigate to manufacturer page
   test.beforeEach('navigate to manufacturer page', async ({ page, basePage, tradesourceHomePage, searchResultsPage }) => {
     await basePage.navigateToHomePage();
@@ -13,8 +11,8 @@ test.describe('First tests', () => {
     await searchResultsPage.clickResultTile();
     await expect(page).toHaveURL(/\/en\/gb\/manufacturer\/vortix\/vtxA1B2C3D4E5F6G7H8\/overview/);
   });
-
   // test 02: Assert h1 header is correct
+  // note:tests 02-05 run signed in, using the saved session from tests/auth.setup.ts (see playwright.config.ts)
   test('assert h1 header is correct', async ({ page, vortixHomePage }) => {
     // Navigation steps removed as they are handled by beforeEach
     await expect(vortixHomePage.h1Heading).toBeVisible();
