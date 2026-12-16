@@ -73,6 +73,9 @@ jobs:
       env:
         # Overrides baseURL (localhost) in playwright.config.ts, for the same IPv6 reason as above
         BASE_URL: http://127.0.0.1:4321
+        # Sign-in details for tests/auth.setup.ts (.env is not committed, so they come from repository secrets)
+        EMAIL: ${{ secrets.EMAIL }}
+        PASSWORD: ${{ secrets.PASSWORD }}
  
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
